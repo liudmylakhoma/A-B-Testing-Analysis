@@ -26,21 +26,6 @@ The analysis was focused on the following questions:
 - Which traffic channels bring the most sessions?
 - Are there noticeable differences in account creation and purchase-related activity?
 
-## Data Sources
-
-The project uses data from the following tables in Google BigQuery:
-
-| Table | Description |
-|---|---|
-| `ab_test` | Information about test groups and session IDs |
-| `session` | Session dates and identifiers |
-| `session_params` | Country, device, continent, and traffic channel |
-| `order` | Information about sessions with orders |
-| `event_params` | User events recorded during sessions |
-| `account_session` | Connection between accounts and sessions |
-
-The tables were joined using `ga_session_id` to connect user sessions with experiment groups and their activity.
-
 ## SQL Analysis Process
 
 The SQL query was organized into several Common Table Expressions (CTEs) to make the data preparation process easier to understand and maintain.
@@ -139,7 +124,7 @@ Desktop and mobile devices account for most user activity.
 
 - Desktop — approximately 58%
 - Mobile — approximately 39%
-- Tablet — approximately 3%
+- Tablet — approximately 2%
 
 The distribution is very similar across both groups.
 
@@ -202,8 +187,6 @@ The dashboard shows the following differences:
 
 These differences provide useful directions for further investigation of user behavior.
 
-*Note: These are descriptive comparisons. Statistical significance has not been established by the SQL query or dashboard presented here.*
-
 ## Tableau Dashboard
 
 The final dataset was visualized in Tableau Public.
@@ -217,15 +200,6 @@ The dashboard includes:
 - Detailed comparison of user events.
 - Event counts and percentage differences between groups.
 
-**Interactive filters:**
-
-- Date
-- Channel
-- Country
-- Device
-
-These filters allow users to explore the results from different perspectives and focus on specific audience segments.
-
 **[Open Tableau Dashboard](https://public.tableau.com/views/ABtest_17971104824530/ABtest?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
 
 ## Technologies Used
@@ -234,7 +208,7 @@ These filters allow users to explore the results from different perspectives and
 - Google BigQuery
 - Tableau Public
 
-## Skills Demonstrated
+## Skills
 
 This project demonstrates practical experience with:
 
@@ -255,14 +229,6 @@ This project demonstrates practical experience with:
 - Building interactive Tableau dashboards
 - Presenting analytical findings
 
-## Project Limitations
-
-A few points should be considered when interpreting the results:
-
-- The dashboard presents descriptive differences between the groups.
-- No statistical significance tests or p-values are included in the provided SQL query.
-- Event counts alone do not represent conversion rates, as they are not normalized by the number of users or sessions.
-- The analysis shows differences in recorded activity but does not establish that the experiment caused those differences.
 
 ## Final Summary
 
